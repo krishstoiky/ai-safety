@@ -1,0 +1,26 @@
+name: drift-detector
+
+on:
+  push:
+    branches: [main]
+    paths: ["drift-detector/**", "eval-engine/**", ".github/workflows/drift-detector.yml"]
+  pull_request:
+    paths: ["drift-detector/**", "eval-engine/**", ".github/workflows/drift-detector.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: drift-detector
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: drift-detector
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
