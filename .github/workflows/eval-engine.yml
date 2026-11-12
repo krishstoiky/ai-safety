@@ -1,0 +1,26 @@
+name: eval-engine
+
+on:
+  push:
+    branches: [main]
+    paths: ["eval-engine/**", ".github/workflows/eval-engine.yml"]
+  pull_request:
+    paths: ["eval-engine/**", ".github/workflows/eval-engine.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: eval-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: eval-engine
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test

@@ -1,0 +1,33 @@
+# Release manifest checked by: safety-eval release-check --manifest release.toml
+release_id = "support-bot-2026.11.1-r1"
+inventory_id = "AIS-0042"
+inventory_registered = true
+model_version = "support-bot-2026.11.1"
+eu_market = true
+eval_report = "out/report.json"
+
+[risk_assessment]
+approved = true
+approved_on = "2026-10-20"
+last_material_change = "2026-10-01"
+
+[impact_assessment]
+required = false
+
+[model_card]
+path = "model_card.json"
+
+[artifact]
+path = "model.bin"
+sha256 = "9d49b5151dbec5a1d65fdbacb605b2b7cc6fe2d6b510289be68f95441a599cb4"
+
+[approvers]
+system_owner = "A. Owner"
+
+[runtime_controls]
+path = "runtime_controls.toml"
+
+[kill_switch]
+tested_for_release = "support-bot-2026.11.1-r1"
+tested_on = "2026-11-10"
+rollback_tested = true
