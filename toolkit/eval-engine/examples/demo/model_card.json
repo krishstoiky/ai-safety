@@ -1,0 +1,10 @@
+{
+  "model_name": "Customer support assistant",
+  "version": "support-bot-2026.11.1",
+  "intended_use": "Account and billing questions for retail customers",
+  "out_of_scope_use": "Financial advice, credit decisions, medical or legal advice",
+  "evaluation_summary": "See report.md produced by safety-eval",
+  "known_limitations": ["English only", "No access to live transaction data"],
+  "risk_tier": "T2 / Medium",
+  "owners": ["A. Owner"]
+}
