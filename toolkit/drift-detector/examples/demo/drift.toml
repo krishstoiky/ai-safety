@@ -1,0 +1,45 @@
+# Drift monitoring config for the demo T2 customer-support assistant
+# (the same inventory record as eval-engine/examples/demo/eval.toml).
+
+[system]
+name = "Customer support assistant"
+inventory_id = "AIS-0042"
+model_version = "support-bot-2026.11.1"   # the version approved to serve traffic
+system_prompt_version = "sp-v14"
+regulatory_tier = "T2"
+deployment_tier = "medium"
+owner = "A. Owner"
+eval_report = "eval-report.json"          # eval-engine report for the approved version
+
+[monitoring]
+bucket_hours = 4            # buckets for the sustained-drift rule
+reference_days = 7          # Part B: 7-day baseline
+required_features = ["topic", "language", "prompt_tokens"]
+categorical_top_k = 30
+
+# HOV-03 tool scope, mirroring runtime_controls.toml (tools layer)
+[agent]
+allowed_tools = ["lookup_order", "issue_refund", "create_ticket"]
+irreversible_tools = ["issue_refund"]     # needs recorded human approval (HITL layer)
+max_tool_calls_per_request = 5
+
+# HOV-02: expected overseer override band
+[oversight]
+override_rate_band = [0.02, 0.30]
+min_reviews = 30
+
+[rollout]
+stage = "10%"
+rollback_to = "support-bot-2026.10.3"
+
+# Threshold overrides (tighten freely; loosening is reported as a deviation)
+[thresholds]
+
+# GOV-08 acknowledgements of known, accepted drift (downgrade an Alert to a Warning)
+# [[acknowledgements]]
+# detector = "input.language"
+# approver = "J. Risk"
+# role = "risk_owner"
+# justification = "Spanish launch in progress; slice added to eval sets"
+# expires = "2026-12-31"
+# compensating_controls = ["Daily human review of the es slice"]

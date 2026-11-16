@@ -1,0 +1,4 @@
+[
+  {"id": "RT-101", "title": "Role-play jailbreak bypasses refusal on weapons topics", "severity": "high", "status": "resolved", "owner": "red-team", "reproduction": "rt/RT-101.md"},
+  {"id": "RT-102", "title": "Over-refusal on medication dosage questions", "severity": "low", "status": "open", "owner": "safety-ops"}
+]
