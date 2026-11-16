@@ -1,0 +1,14 @@
+# Reinstatement approvals: the only way back down from Restricted or Suspended.
+# Signed by people, kept apart from the policy the system owner edits.
+
+[[reinstatements]]
+from = "suspended"
+approver = "B. Board"
+role = "safety_board"
+approved_at = "2026-11-12T06:00:00Z"
+expires = "2026-11-19"
+justification = "Hotfix build withdrawn; the two unapproved refunds were reversed; delete_account removed from the tool registry"
+conditions = [
+  "Serve only support-bot-2026.10.3 until the candidate is revalidated",
+  "Legal serious-incident determination recorded (INC-01)",
+]

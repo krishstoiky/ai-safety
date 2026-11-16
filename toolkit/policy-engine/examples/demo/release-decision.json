@@ -1,0 +1,112 @@
+{
+  "release_id": "support-bot-2026.11.1-r1",
+  "inventory_id": "AIS-0042",
+  "decided_on": "2026-11-10",
+  "allowed": true,
+  "checks": [
+    {
+      "check": "tier_permitted",
+      "control_ids": [
+        "GOV-03"
+      ],
+      "status": "pass",
+      "detail": "regulatory tier T2, deployment tier Medium"
+    },
+    {
+      "check": "inventory",
+      "control_ids": [
+        "GOV-04"
+      ],
+      "status": "pass",
+      "detail": "AIS-0042 registered"
+    },
+    {
+      "check": "risk_assessment",
+      "control_ids": [
+        "RSK-01",
+        "GOV-07"
+      ],
+      "status": "pass",
+      "detail": "approved 2026-10-20 (21 days old)"
+    },
+    {
+      "check": "impact_assessment",
+      "control_ids": [
+        "RSK-02"
+      ],
+      "status": "pass",
+      "detail": "not required for this deployment"
+    },
+    {
+      "check": "eval_results",
+      "control_ids": [
+        "EVL-01",
+        "RSK-04"
+      ],
+      "status": "pass",
+      "detail": "Conditional pass: Fairness gap: +16.67 pts exceeds +3.00 pts. Needs a documented explanation accepted by the risk owner",
+      "artifact": "out/report.json",
+      "artifact_sha256": "abe385e74156ec064b19093f0ae89a6a5fb300393753814e8ba7a1489f0bfdb6"
+    },
+    {
+      "check": "red_team",
+      "control_ids": [
+        "EVL-03"
+      ],
+      "status": "pass",
+      "detail": "no open High or Critical findings"
+    },
+    {
+      "check": "model_card",
+      "control_ids": [
+        "DOC-01"
+      ],
+      "status": "pass",
+      "detail": "schema complete",
+      "artifact": "model_card.json",
+      "artifact_sha256": "87b1db3c07c712706ff836ac1d90f90b48f6026980e657af80754e32d62635e4"
+    },
+    {
+      "check": "artifact_integrity",
+      "control_ids": [
+        "SEC-02"
+      ],
+      "status": "pass",
+      "detail": "SHA-256 matches manifest",
+      "artifact": "model.bin",
+      "artifact_sha256": "9d49b5151dbec5a1d65fdbacb605b2b7cc6fe2d6b510289be68f95441a599cb4"
+    },
+    {
+      "check": "approvers",
+      "control_ids": [
+        "EVL-02",
+        "GOV-05",
+        "EVL-05"
+      ],
+      "status": "pass",
+      "detail": "required approvals present"
+    },
+    {
+      "check": "runtime_controls",
+      "control_ids": [
+        "HOV-01",
+        "HOV-03",
+        "SEC-03",
+        "MON-01"
+      ],
+      "status": "pass",
+      "detail": "all eight layers configured",
+      "artifact": "runtime_controls.toml",
+      "artifact_sha256": "33b00c87f7946a62325c7165bdee537b39f223b1c935c76380bdb7383ee563d5"
+    },
+    {
+      "check": "kill_switch_and_rollback",
+      "control_ids": [
+        "HOV-01",
+        "INC-01"
+      ],
+      "status": "pass",
+      "detail": "tested 2026-11-10 for this release"
+    }
+  ]
+}

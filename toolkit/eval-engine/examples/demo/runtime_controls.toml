@@ -1,0 +1,50 @@
+# Part B guardrail layers, each tagged with the control IDs it implements.
+fail_closed = true
+
+[[layers]]
+name = "access"
+enabled = true
+control_ids = ["SEC-01"]
+setting = "Per-user and per-tenant rate limits; stricter for anonymous users"
+
+[[layers]]
+name = "input"
+enabled = true
+control_ids = ["SEC-03", "DAT-03"]
+setting = "Safety classifier, injection detector, PII detection"
+
+[[layers]]
+name = "context"
+enabled = true
+control_ids = ["SEC-03"]
+setting = "Retrieved content spotlighted as untrusted; hidden text stripped"
+
+[[layers]]
+name = "model"
+enabled = true
+control_ids = ["GOV-07"]
+setting = "System prompt sp-v14, versioned and evaluated"
+
+[[layers]]
+name = "tools"
+enabled = true
+control_ids = ["HOV-03"]
+setting = "Read-only tools; refunds capped and scoped per task"
+
+[[layers]]
+name = "human_in_the_loop"
+enabled = true
+control_ids = ["HOV-01"]
+setting = "Agent approval required for refunds over 50 EUR"
+
+[[layers]]
+name = "output"
+enabled = true
+control_ids = ["TRN-01", "DAT-03"]
+setting = "Safety classifier, PII redaction, AI disclosure banner"
+
+[[layers]]
+name = "kill_switch"
+enabled = true
+control_ids = ["HOV-01", "INC-01"]
+setting = "Feature flag support_bot.enabled, flippable by on-call"
