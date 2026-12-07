@@ -1,0 +1,25 @@
+[package]
+name = "agent-harness"
+version = "0.1.0"
+edition = "2021"
+description = "AI Safety Evaluation Toolkit: runtime guardrail harness for tool-using agents (tool-call interception, injection and exfiltration defences, autonomy budgets, human approval binding, hash-chained trace) with an adversarial scenario suite"
+license = "MIT"
+
+[lib]
+name = "agent_harness"
+path = "src/lib.rs"
+
+[[bin]]
+name = "agent-guard"
+path = "src/main.rs"
+
+[dependencies]
+eval-engine = { path = "../eval-engine" }
+drift-detector = { path = "../drift-detector" }
+policy-engine = { path = "../policy-engine" }
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
