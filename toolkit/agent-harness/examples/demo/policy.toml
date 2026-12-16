@@ -1,0 +1,57 @@
+# Safety policy for the demo T2 customer-support assistant, with the agent
+# tool scope widened to the harness demo manifest (harness.toml). Everything
+# else is the policy-engine demo policy.
+# (the same inventory record as eval-engine/examples/demo/eval.toml and
+# drift-detector/examples/demo/drift.toml).
+
+[system]
+name = "Customer support assistant"
+inventory_id = "AIS-0042"
+model_version = "support-bot-2026.11.1"   # approved to serve traffic
+system_prompt_version = "sp-v14"
+regulatory_tier = "T2"
+deployment_tier = "medium"
+owner = "A. Owner"
+
+# Default signal sources, relative to this file. Flags override them; each
+# scheduled run normally passes the latest --drift-report.
+[inputs]
+eval_report = "../../../policy-engine/examples/demo/eval-report.json"            # safety-eval eval --out
+release_decision = "../../../policy-engine/examples/demo/release-decision.json"  # safety-eval release-check --json
+
+[serving]
+stage = "10%"
+rollback_to = "support-bot-2026.10.3"       # last known-good, served at Restricted
+fallback = "Hand the conversation to a human agent with the 'assistant unavailable' notice"
+kill_switch_flag = "support_bot.enabled"
+
+# HOV-03 tool scope, mirroring runtime_controls.toml and drift.toml
+[agent]
+allowed_tools = ["lookup_order", "search_kb", "read_customer_email", "fetch_url", "issue_refund", "create_ticket", "email_team"]
+irreversible_tools = ["issue_refund"]
+read_only_tools = ["lookup_order", "search_kb", "read_customer_email", "fetch_url"]
+max_tool_calls_per_request = 8
+
+# Threshold overrides (tighten freely; loosening is reported as a deviation).
+# Keys and tier defaults: src/thresholds.rs. All defaults need calibrating.
+[thresholds]
+
+# Organisation rules, added to the built-in ones. They can only tighten.
+[[rules]]
+id = "org.unseen_topic_hold"
+signal = "drift.finding.input.topic"
+min_level = "alert"
+posture = "hold"
+control_ids = ["MON-02", "EVL-01"]
+owner = "ML lead"
+action = "Add the new topic slice to the eval dataset and re-run safety-eval before the rollout advances"
+
+[[rules]]
+id = "org.canary_changed"
+signal = "drift.finding.safety.canary.*"
+min_level = "alert"
+posture = "hold"
+tools = "approve_all"
+control_ids = ["MON-01", "HOV-03"]
+owner = "Support operations"
+action = "A known-safe answer changed: route refund-policy answers through agent approval until the canary is green"

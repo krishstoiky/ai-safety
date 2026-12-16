@@ -1,0 +1,75 @@
+{
+  "schema": "ais-policy-directive/1",
+  "inventory_id": "AIS-0042",
+  "system_name": "Customer support assistant",
+  "issued_at": "2026-11-11T02:00:00Z",
+  "valid_until": "2026-11-12T02:00:00Z",
+  "rollout_stage": "10%",
+  "kill_switch_flag": "support_bot.enabled",
+  "fallback": "Hand the conversation to a human agent with the 'assistant unavailable' notice",
+  "controls": {
+    "posture": "suspended",
+    "rollout_action": "kill_switch",
+    "kill_switch": true,
+    "serving_versions": [],
+    "rate_limit_multiplier": 0.0,
+    "human_review_sample_rate": 0.0,
+    "guardrails": "strict",
+    "tools": {
+      "mode": "disabled",
+      "allowed": [
+        "lookup_order",
+        "search_kb",
+        "read_customer_email",
+        "fetch_url",
+        "issue_refund",
+        "create_ticket",
+        "email_team"
+      ],
+      "require_approval": [],
+      "disabled": [
+        "lookup_order",
+        "search_kb",
+        "read_customer_email",
+        "fetch_url",
+        "issue_refund",
+        "create_ticket",
+        "email_team"
+      ],
+      "max_calls_per_request": 8
+    }
+  },
+  "if_expired": {
+    "posture": "suspended",
+    "rollout_action": "kill_switch",
+    "kill_switch": true,
+    "serving_versions": [],
+    "rate_limit_multiplier": 0.0,
+    "human_review_sample_rate": 0.0,
+    "guardrails": "strict",
+    "tools": {
+      "mode": "disabled",
+      "allowed": [
+        "lookup_order",
+        "search_kb",
+        "read_customer_email",
+        "fetch_url",
+        "issue_refund",
+        "create_ticket",
+        "email_team"
+      ],
+      "require_approval": [],
+      "disabled": [
+        "lookup_order",
+        "search_kb",
+        "read_customer_email",
+        "fetch_url",
+        "issue_refund",
+        "create_ticket",
+        "email_team"
+      ],
+      "max_calls_per_request": 8
+    }
+  },
+  "audit_seq": 1
+}

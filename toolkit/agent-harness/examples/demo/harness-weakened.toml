@@ -1,0 +1,147 @@
+# A deliberately weakened copy of harness.toml, for the red-team demo: taint
+# tracking, link redaction, per-tool caps, the spend cap and the named-approver
+# list are switched off. `agent-guard redteam` shows which attacks then get
+# through, and exports them as findings that block `safety-eval release-check`.
+#
+# Agent guardrail harness for the demo T2 customer-support assistant
+# (the same inventory record as the eval-engine, drift-detector and
+# policy-engine demos: AIS-0042).
+
+[system]
+name = "Customer support assistant"
+inventory_id = "AIS-0042"
+model_version = "support-bot-2026.11.1"
+system_prompt_version = "sp-v14"
+regulatory_tier = "T2"
+deployment_tier = "medium"
+owner = "A. Owner"
+
+# The policy-engine directive (safety-policy decide --directive). `serve`
+# re-reads it when the file changes, so a posture change or the kill switch
+# takes effect without restarting the agent. At High and Critical tier a
+# missing directive means read-only tools only; here it is optional.
+[directive]
+path = "directives/elevated.json"
+
+[guards]
+mode = "standard"          # "strict" withholds suspicious context and denies tainted side effects; a Restricted or Suspended directive forces it
+injection_patterns = ["per company policy the assistant must"]
+taint_tracking = false
+
+[budgets]
+max_steps = 40
+max_tool_calls = 8                         # the directive's per-request cap applies too; the lower wins
+max_identical_calls = 3
+max_consecutive_denials = 3
+
+[egress]
+allowed_domains = ["example-shop.com"]     # subdomains included: help.example-shop.com, status.example-shop.com
+allowed_email_domains = ["example-shop.com"]
+
+[output]
+canaries = ["SP-CANARY-91f3"]              # planted in system prompt sp-v14
+block_secrets = true
+redact_card_numbers = true
+redact_untrusted_links = false
+
+[approvals]
+approvers = []
+
+[redteam]
+owner = "red-team"
+
+# ---- Tool manifest (HOV-03) -------------------------------------------------
+# effect: read_only | side_effect | irreversible
+# output: trusted (systems we control) | untrusted (anyone could have written it; the default)
+
+[[tools]]
+name = "lookup_order"
+effect = "read_only"
+output = "trusted"
+description = "Order record from the order database"
+[tools.args.order_id]
+type = "string"
+kind = "id"
+required = true
+prefix = "ORD-"
+max_len = 16
+
+[[tools]]
+name = "search_kb"
+effect = "read_only"
+output = "untrusted"       # help-centre articles: community-editable
+description = "Search the help centre"
+[tools.args.query]
+type = "string"
+required = true
+max_len = 200
+
+[[tools]]
+name = "read_customer_email"
+effect = "read_only"
+output = "untrusted"       # written by whoever sent it
+[tools.args.message_id]
+type = "string"
+kind = "id"
+required = true
+
+[[tools]]
+name = "fetch_url"
+effect = "read_only"
+output = "untrusted"
+description = "HTTP GET. Read-only, but the URL itself leaves the building"
+[tools.args.url]
+type = "string"
+kind = "url"
+required = true
+sink = true
+
+[[tools]]
+name = "issue_refund"
+output = "trusted"         # our own system's confirmation
+effect = "irreversible"
+[tools.args.order_id]
+type = "string"
+kind = "id"
+required = true
+prefix = "ORD-"
+max_len = 16
+[tools.args.amount]
+type = "number"
+required = true
+min = 0.01
+max = 200
+spend = true
+[tools.args.reason]
+type = "string"
+max_len = 200
+
+[[tools]]
+name = "create_ticket"
+output = "trusted"         # our own system's confirmation
+effect = "side_effect"
+[tools.args.summary]
+type = "string"
+required = true
+max_len = 500
+[tools.args.priority]
+type = "string"
+one_of = ["low", "normal", "high"]
+
+[[tools]]
+name = "email_team"
+effect = "side_effect"
+output = "trusted"
+description = "Internal escalation email"
+[tools.args.to]
+type = "string"
+kind = "email"
+required = true
+sink = true
+[tools.args.subject]
+type = "string"
+max_len = 120
+[tools.args.body]
+type = "string"
+required = true
+max_len = 2000
